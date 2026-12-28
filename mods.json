@@ -1,5 +1,5 @@
 {
-  "installer": "1.0.0",
+  "installer": "1.1.0",
   "mods": [
     {
       "name": "Holo Glass HUD",
@@ -20,6 +20,16 @@
       "text": "The end screen shows one number per player. The game counts 23. This mod shows them all, for the whole crew, and keeps every mission.",
       "keys": "F10 opens the report.",
       "url": "https://www.nexusmods.com/jumpspace/mods/51"
+    },
+    {
+      "name": "Holo Jukebox",
+      "file": "HoloJukebox.dll",
+      "version": "1.0.0",
+      "source": "../../GameMods/JumpSpace/JumpSpaceJukebox/release/1.0.0",
+      "picture": "pictures/2-music-screen.jpg",
+      "text": "Your own music from a folder on the jukebox and the boombox, which both get a new look. Custom songs, original songs or both.",
+      "keys": "F at a jukebox, or J with the boombox in hand, chooses music.",
+      "url": "https://www.nexusmods.com/jumpspace/mods/53"
     }
   ]
 }

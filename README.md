@@ -29,7 +29,8 @@ One exe that installs and removes our Jump Space mods, with MelonLoader 0.7.5 re
 | MelonLoader 0.7.5 (Lava Gang, Apache 2.0) | [GitHub release](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.5), `MelonLoader.x64.zip` | `d9907a43f57b8301e5564273e06c143b2acff10df1dfa3722f07ef7ad628e9fc` |
 | .NET 6.0.36 runtime (Microsoft, .NET Library terms) | [Microsoft](https://dotnet.microsoft.com/download/dotnet/6.0), `dotnet-runtime-6.0.36-win-x64.zip` | `c077ccc342c5571ceb7a3c06d1dfbc99b989ed5a6e0f3a0b0b450531c1259615` |
 | Cpp2IL (Samboy063, MIT) | [its own GitHub build](https://github.com/SamboyCoding/Cpp2IL/actions/runs/51661816589), net9 win-x64 | `280460f5f499405a524cae98c69f08cb7e9e919642ce0ef9699dcb7fde4cffcc` |
-| Holo Glass HUD, Mission Report | [Nexus 50](https://www.nexusmods.com/jumpspace/mods/50), [Nexus 51](https://www.nexusmods.com/jumpspace/mods/51) | |
+| Holo Glass HUD, Mission Report, Holo Jukebox | [Nexus 50](https://www.nexusmods.com/jumpspace/mods/50), [Nexus 51](https://www.nexusmods.com/jumpspace/mods/51), [Nexus 53](https://www.nexusmods.com/jumpspace/mods/53) | |
+| NVorbis 0.10.5 (Andrew Ward, MIT), inside Holo Jukebox | [NuGet](https://www.nuget.org/packages/NVorbis/0.10.5) | |
 
 `tools/build.py` refuses any other download. The mods themselves are not in this repository, so `mods.json` points to folders that you do not have; the installer code is complete.
 

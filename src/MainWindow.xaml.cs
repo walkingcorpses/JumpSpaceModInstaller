@@ -69,7 +69,7 @@ namespace ModInstaller
             Empty.Visibility = _rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             Empty.Text = found ? "Nothing is installed." : "Choose the game folder first.";
             _sure = false;
-            Say(message ?? (Removing ? "Saved settings and mission reports are kept. Other people's mods are never touched." : "MelonLoader starts the mods, so it is always installed. By installing you accept the licences shown under Credits."), colour);
+            Say(message ?? (Removing ? "Saved settings, mission reports and your music are kept. Other people's mods are never touched." : "MelonLoader starts the mods, so it is always installed. By installing you accept the licences shown under Credits."), colour);
             Buttons();
             Show(_rows.FirstOrDefault(r => r.Name == _shown?.Name) ?? _rows.FirstOrDefault());
         }
@@ -239,9 +239,10 @@ namespace ModInstaller
             }
             Entry("MelonLoader " + _setup.Catalog.loader, "by Lava Gang. The mod loader that makes all of this work. Apache License 2.0. Included as released by its makers.", MelonLoaderPage);
             Entry("Cpp2IL", "by Samboy063. Lets MelonLoader read this game. MIT License. A newer build than the one MelonLoader downloads.", "https://github.com/SamboyCoding/Cpp2IL");
+            Entry("NVorbis", "by Andrew Ward. Plays OGG files in Holo Jukebox. MIT License.", "https://github.com/NVorbis/NVorbis");
             Entry(".NET 6 Runtime", "by Microsoft, under the Microsoft .NET Library licence terms. Put in MelonLoader's folder only.", "https://github.com/dotnet/runtime");
             Entry("Jump Space", "is made by Keepsake Games. This installer and the mods are unofficial fan work.", "https://store.steampowered.com/app/" + GameFinder.AppId);
-            Licences.Text = string.Join("\n\n\n", new[] { "MelonLoader-NOTICE", "MelonLoader", "Cpp2IL", "dotnet" }.Select(n => "=== " + n + " ===\n\n" + _setup.Text("licences/" + n + ".txt").Trim()));
+            Licences.Text = string.Join("\n\n\n", new[] { "MelonLoader-NOTICE", "MelonLoader", "Cpp2IL", "dotnet", "NVorbis" }.Select(n => "=== " + n + " ===\n\n" + _setup.Text("licences/" + n + ".txt").Trim()));
         }
     }
 }
