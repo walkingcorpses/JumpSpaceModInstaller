@@ -24,8 +24,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="src\**\*.cs" />
-    <!-- The hologram renderer of Holo Glass HUD, used as it is. -->
-    <Compile Include="..\..\GameMods\JumpSpace\JumpSpaceHoloHud\src\HoloRaster.cs" Link="HoloRaster.cs" />
     <ApplicationDefinition Include="src\App.xaml" />
     <Page Include="src\**\*.xaml" Exclude="src\App.xaml" />
     <Resource Include="src\app.ico" />
