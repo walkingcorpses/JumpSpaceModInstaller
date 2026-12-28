@@ -49,6 +49,7 @@ static class Program
 
     static async Task Photo(string name)
     {
+        var path = Get<TextBlock>("GamePath"); if (path.Text.Contains("installer-ui-")) path.Text = @"C:\Program Files (x86)\Steam\steamapps\common\JumpSpace"; // the pretend folder has an ugly name
         await Task.Delay(500); _w.UpdateLayout();
         var root = (FrameworkElement)_w.Content; var b = new RenderTargetBitmap((int)(root.ActualWidth * 1.5), (int)(root.ActualHeight * 1.5), 144, 144, PixelFormats.Pbgra32); b.Render(root);
         var e = new PngBitmapEncoder(); e.Frames.Add(BitmapFrame.Create(b)); using (var f = File.Create(Path.Combine(_out, name + ".png"))) e.Save(f);
