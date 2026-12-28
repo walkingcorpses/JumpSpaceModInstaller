@@ -13,7 +13,7 @@ One exe that installs and removes our Jump Space mods, with MelonLoader 0.7.5 re
 
 - `payload.zip` (made by `build.py`, inside the exe): the official MelonLoader and .NET 6 downloads, the newer Cpp2IL, our mods, pictures, licences. `vendor/` holds the three downloads; `build.py` checks their hashes. They are not in git.
 - `src/Core`: finds the game (`GameFinder`), reads mod versions from the DLLs (`MelonInfo`), installs and removes (`Setup`). No window code.
-- `src/`: the window. `Ship.cs` turns an own ship model, drawn with `HoloRaster.cs` of Holo Glass HUD.
+- `src/`: the window. `Ship.cs` turns the starter ship (C-3 Catamaran), drawn with `HoloRaster.cs` of Holo Glass HUD. `ShipModel.cs` is our own model of it, built by hand from measurements; never put the game's model files in the exe.
 - MelonLoader downloads its own Cpp2IL, which cannot read this game, unless `Config.cfg` already names the version it expects. So the installer writes `DumperVersion` there. **A new MelonLoader version can expect another number**: see `_latestVersion` in its `Cpp2IL.cs`, and change `LOADER` and `CPP2IL` in `build.py`.
 - The installer never goes online: Nexus only allows that in exe files when it is crucial.
 
