@@ -1,0 +1,8 @@
+<!-- Opens the real window off-screen on a pretend game folder, presses its buttons and photographs it. Needs the built exe. Run with: dotnet run, with a folder for the pictures -->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net48</TargetFramework><PlatformTarget>x64</PlatformTarget><UseWPF>true</UseWPF><LangVersion>latest</LangVersion></PropertyGroup>
+  <ItemGroup>
+    <Reference Include="JumpSpaceModInstaller"><HintPath>..\bin\Release\net48\JumpSpaceModInstaller.exe</HintPath></Reference>
+    <Reference Include="System.IO.Compression" />
+  </ItemGroup>
+</Project>

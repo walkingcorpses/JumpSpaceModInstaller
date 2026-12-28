@@ -1,0 +1,114 @@
+<!-- The only window: tabs on top, the list on the left, picture and text of the chosen mod on the right, the big button below. -->
+<Window x:Class="ModInstaller.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:ModInstaller"
+        Title="Jump Space Mod Installer" Icon="app.ico" Width="1120" Height="700" WindowStyle="None" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen" Background="#060D14" UseLayoutRounding="True">
+  <Viewbox>
+    <Grid Width="1120" Height="700">
+      <l:Space MouseLeftButtonDown="Drag" />
+
+      <!-- Title and tabs -->
+      <StackPanel Margin="36,20,0,0" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Top">
+        <TextBlock Text="JUMP SPACE MODS" FontSize="27" />
+        <TextBlock x:Name="Version" Foreground="{StaticResource Soft}" FontSize="13" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="70,24,0,0">
+        <RadioButton x:Name="InstallTab" Content="INSTALL" GroupName="Tabs" IsChecked="True" Checked="TabChanged" />
+        <RadioButton x:Name="UninstallTab" Content="UNINSTALL" GroupName="Tabs" Checked="TabChanged" />
+        <RadioButton x:Name="CreditsTab" Content="CREDITS" GroupName="Tabs" Checked="TabChanged" />
+      </StackPanel>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,24,28,0">
+        <Button Content="–" Padding="13,8" Margin="0,0,8,0" Click="Minimize" AutomationProperties.Name="Minimize" ToolTip="Minimize" />
+        <Button x:Name="CloseButton" Content="✕" Padding="12,8" Click="CloseWindow" AutomationProperties.Name="Close" ToolTip="Close" />
+      </StackPanel>
+
+      <!-- Install and uninstall -->
+      <Grid x:Name="ModsPage" Margin="36,92,36,24">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="520" /><ColumnDefinition Width="28" /><ColumnDefinition /></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+
+        <l:Pane Fill="{StaticResource Glass}" Rim="{StaticResource Rim}" Cut="12" Margin="0,0,0,14">
+          <DockPanel Margin="18,12,12,12">
+            <Button x:Name="Browse" DockPanel.Dock="Right" Content="CHANGE" FontSize="13" Padding="14,7" Click="ChooseFolder" Margin="12,0,0,0" VerticalAlignment="Center" />
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock x:Name="GameTitle" FontSize="13" Foreground="{StaticResource Green}" />
+              <TextBlock x:Name="GamePath" TextTrimming="CharacterEllipsis" />
+            </StackPanel>
+          </DockPanel>
+        </l:Pane>
+
+        <l:Pane Grid.Row="1" Fill="{StaticResource Glass}" Rim="{StaticResource Rim}" Round="24" Cut="24" Head="40" HeadFill="{StaticResource HeadGlass}" Bar="{x:Null}">
+          <Grid>
+            <TextBlock x:Name="ListTitle" Margin="18,10,0,0" FontSize="17" VerticalAlignment="Top" />
+            <Button x:Name="All" Style="{StaticResource Link}" Content="Tick all" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,11,34,0" Click="TickAll" />
+            <ScrollViewer Margin="14,54,10,16" VerticalScrollBarVisibility="Auto" Focusable="False">
+              <ItemsControl x:Name="List" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <!-- The border answers to the mouse even when the tick box is greyed out. -->
+                    <Border Background="Transparent" Margin="0,0,8,9" MouseEnter="ShowRow" GotKeyboardFocus="ShowRow">
+                      <CheckBox IsChecked="{Binding Ticked}" IsEnabled="{Binding Free}" Click="Ticked" AutomationProperties.Name="{Binding Name}" AutomationProperties.HelpText="{Binding Status}">
+                        <StackPanel>
+                          <TextBlock Text="{Binding Name}" FontSize="18" Foreground="{Binding Colour}" />
+                          <TextBlock Text="{Binding Status}" FontSize="13" Foreground="{Binding StatusColour}" TextWrapping="Wrap" />
+                        </StackPanel>
+                      </CheckBox>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+            <TextBlock x:Name="Empty" Margin="24,64,24,0" TextWrapping="Wrap" Foreground="{StaticResource Soft}" Visibility="Collapsed" />
+          </Grid>
+        </l:Pane>
+
+        <!-- Right side: hologram ship, or the picture of a mod -->
+        <Grid Grid.Column="2" Grid.RowSpan="2">
+          <Grid x:Name="Stage" VerticalAlignment="Top" Height="330">
+            <Grid.RenderTransform><TranslateTransform /></Grid.RenderTransform>
+            <Ellipse Width="430" Height="104" VerticalAlignment="Bottom" Margin="0,0,0,2"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#C03FC4F5" /><GradientStop Color="#303FC4F5" Offset=".55" /><GradientStop Color="#003FC4F5" Offset="1" /></RadialGradientBrush></Ellipse.Fill></Ellipse>
+            <Ellipse Width="430" Height="104" VerticalAlignment="Bottom" Margin="0,0,0,2" Stroke="#B062C8E8" StrokeThickness="2" StrokeDashArray="44 5 12 5" />
+            <Ellipse Width="396" Height="92" VerticalAlignment="Bottom" Margin="0,0,0,8" Stroke="#6062C8E8" StrokeThickness="6" StrokeDashArray=".25 1.6" />
+            <l:Ship x:Name="Ship" Width="500" Height="290" VerticalAlignment="Top" />
+          </Grid>
+          <l:Pane x:Name="PicturePane" VerticalAlignment="Top" HorizontalAlignment="Center" Width="500" Height="290" Margin="0,18,0,0" Fill="#80000000" Rim="{StaticResource Rim}" Cut="18" Visibility="Hidden">
+            <l:Pane.RenderTransform><SkewTransform AngleY="-1.6" CenterX="250" /></l:Pane.RenderTransform>
+            <Image x:Name="Picture" Stretch="UniformToFill" Margin="5" />
+          </l:Pane>
+          <StackPanel Margin="6,350,0,0">
+            <TextBlock x:Name="DetailName" FontSize="25" />
+            <TextBlock x:Name="DetailText" TextWrapping="Wrap" Margin="0,6,0,0" LineHeight="21" />
+            <TextBlock x:Name="DetailKeys" TextWrapping="Wrap" Margin="0,8,0,0" Foreground="{StaticResource Yellow}" />
+            <Button x:Name="DetailLink" Style="{StaticResource Link}" Margin="0,10,0,0" Click="OpenDetail" />
+          </StackPanel>
+        </Grid>
+
+        <!-- Message, progress and the big button -->
+        <Grid Grid.Row="2" Grid.ColumnSpan="3" Margin="0,16,0,0" Height="66">
+          <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+          <StackPanel VerticalAlignment="Center" Margin="6,0,24,0">
+            <TextBlock x:Name="Message" TextWrapping="Wrap" AutomationProperties.LiveSetting="Assertive" />
+            <Button x:Name="AsAdmin" Style="{StaticResource Link}" Content="Restart as administrator" Click="RestartAsAdmin" Visibility="Collapsed" Margin="0,4,0,0" />
+            <Border x:Name="Track" Height="8" Background="#60204A5C" Margin="0,9,0,0" HorizontalAlignment="Left" Width="640" Visibility="Collapsed"><Border x:Name="Fill" HorizontalAlignment="Left" Width="0" Background="{StaticResource Cyan}" /></Border>
+          </StackPanel>
+          <Button x:Name="Go" Grid.Column="1" Style="{StaticResource Big}" Click="Start" MinWidth="250" VerticalAlignment="Center" />
+        </Grid>
+      </Grid>
+
+      <!-- Credits -->
+      <Grid x:Name="CreditsPage" Margin="36,92,36,30" Visibility="Collapsed">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="470" /><ColumnDefinition Width="24" /><ColumnDefinition /></Grid.ColumnDefinitions>
+        <l:Pane Fill="{StaticResource Glass}" Rim="{StaticResource Rim}" Round="24" Cut="24" Head="40" HeadFill="{StaticResource HeadGlass}">
+          <Grid>
+            <TextBlock Margin="18,10,0,0" FontSize="17" Text="MADE POSSIBLE BY" />
+            <StackPanel x:Name="Credits" Margin="22,58,22,16" />
+          </Grid>
+        </l:Pane>
+        <l:Pane Grid.Column="2" Fill="{StaticResource Glass}" Rim="{StaticResource Rim}" Round="24" Cut="24" Head="40" HeadFill="{StaticResource HeadGlass}">
+          <Grid>
+            <TextBlock Margin="18,10,0,0" FontSize="17" Text="LICENCES" />
+            <ScrollViewer Margin="20,54,12,20" VerticalScrollBarVisibility="Auto"><TextBlock x:Name="Licences" TextWrapping="Wrap" FontFamily="Consolas" FontSize="12" Foreground="{StaticResource Soft}" Margin="0,0,10,0" /></ScrollViewer>
+          </Grid>
+        </l:Pane>
+      </Grid>
+    </Grid>
+  </Viewbox>
+</Window>

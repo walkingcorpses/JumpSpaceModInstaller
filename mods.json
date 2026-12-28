@@ -1,0 +1,25 @@
+{
+  "installer": "1.0.0",
+  "mods": [
+    {
+      "name": "Holo Glass HUD",
+      "file": "HoloHud.dll",
+      "version": "1.0.0",
+      "source": "../../GameMods/JumpSpace/JumpSpaceHoloHud/release/1.0.0",
+      "picture": "pictures/1-pause-menu.jpg",
+      "text": "Tilted frosted glass for the HUD and the menus. Your ship is a hologram with its real damage glowing on it.",
+      "keys": "F8 switches between the glass and the original look.",
+      "url": "https://www.nexusmods.com/jumpspace/mods/50"
+    },
+    {
+      "name": "Mission Report",
+      "file": "MissionReport.dll",
+      "version": "1.0.0",
+      "source": "../../GameMods/JumpSpace/JumpSpaceMissionReport/release/1.0.0",
+      "picture": "pictures/1-report.jpg",
+      "text": "The end screen shows one number per player. The game counts 23. This mod shows them all, for the whole crew, and keeps every mission.",
+      "keys": "F10 opens the report.",
+      "url": "https://www.nexusmods.com/jumpspace/mods/51"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+bin/
+obj/
+payload.zip
+vendor/
+release/*/*.exe
+release/*/*.zip
+__pycache__/
